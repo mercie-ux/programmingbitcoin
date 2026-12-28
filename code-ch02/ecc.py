@@ -22,6 +22,8 @@ class FieldElement:
     def __ne__(self, other):
         # this should be the inverse of the == operator
         return not (self == other)
+        
+        return not (self == other)
 
     def __add__(self, other):
         if self.prime != other.prime:
@@ -142,7 +144,7 @@ class Point:
 
     def __ne__(self, other):
         # this should be the inverse of the == operator
-        raise NotImplementedError
+        return not (self == other)
 
     def __repr__(self):
         if self.x is None:
@@ -176,7 +178,8 @@ class Point:
         # s=(3*x1**2+a)/(2*y1)
         # x3=s**2-2*x1
         # y3=s*(x1-x3)-y1
-
+        if self.x == other.x and self.y != other.y:
+            return self.__class__(None, None, self.a, self.b)
         raise NotImplementedError
 
 
