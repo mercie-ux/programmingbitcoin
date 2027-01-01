@@ -116,7 +116,9 @@ class Tx:
         # parse num_outputs number of TxOuts
         # locktime is an integer in 4 bytes, little-endian
         # return an instance of the class (see __init__ for args)
-        raise NotImplementedError
+        
+        version = little_endian_to_int(s.read(4))       
+        return cls(version, None, None, None, testnet=testnet)  # replace None with the correct values
 
     # tag::source6[]
     def serialize(self):
@@ -169,7 +171,15 @@ class TxIn:
         # use Script.parse to get the ScriptSig
         # sequence is an integer in 4 bytes, little-endian
         # return an instance of the class (see __init__ for args)
-        raise NotImplementedError
+        num_inputs = read_varint(s)
+        inputs = []
+        for _ in range(num_inputs):
+            prev_tx = s.read(32)[::-1]
+            prev_index = little_endian_to_int(s.read(4))
+            script_sig = Script.parse(s)
+            sequence = little_endian_to_int(s.read(4))
+            inputs.append(cls(prev_tx, prev_index, script_sig, sequence))
+        return inputs
 
     # tag::source5[]
     def serialize(self):
@@ -220,7 +230,9 @@ class TxOut:
         # amount is an integer in 8 bytes, little endian
         # use Script.parse to get the ScriptPubKey
         # return an instance of the class (see __init__ for args)
-        raise NotImplementedError
+        amount = little_endian_to_int(s.read(8))
+        script_pubkey = Script.parse(s)
+        return cls(amount, script_pubkey)
 
     # tag::source4[]
     def serialize(self):  # <1>

@@ -84,7 +84,7 @@ Write the version parsing part of the `parse` method that we've defined. To do t
         version = little_endian_to_int(s.read(4))
         return cls(version, None, None, None, testnet=testnet)
 # end::answer1[]
-# tag::exercise2[]
+# tag:: []
 ==== Exercise 2
 
 Write the inputs parsing part of the `parse` method in `Tx` and the `parse` method for `TxIn`.
